@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -6,7 +7,7 @@ import ArticleCard from './components/ArticleCard';
 import { AdminDashboard } from './components/AdminDashboard';
 import { CardSkeleton, DetailSkeleton, VideoSkeleton, EventSkeleton } from './components/Loading';
 import { ViewState, Article, Issue, Video, Event, Comment, SiteConfig, User, Ad, MediaItem, HomepageConfig, TeamMember } from './types';
-import { DEFAULT_SITE_CONFIG, DEFAULT_HOMEPAGE_CONFIG, MOCK_USERS } from './constants';
+import { DEFAULT_SITE_CONFIG, DEFAULT_HOMEPAGE_CONFIG } from './constants';
 import { summarizeArticle } from './services/geminiService';
 import { api } from './services/repository';
 import { supabase, saveSupabaseConfig } from './services/supabase';
@@ -566,8 +567,17 @@ export const App: React.FC = () => {
       if (!supabase) {
           setTimeout(() => {
               if (email === 'admin@example.com' && authPassword === 'password') {
-                  const mockAdmin = MOCK_USERS.find(u => u.role === 'admin') || MOCK_USERS[0];
-                  setCurrentUser(mockAdmin);
+                  // Fallback temp admin for offline testing without mock list
+                  const tempAdmin: User = {
+                    id: 'temp-admin-001',
+                    name: 'Admin User',
+                    email: 'admin@example.com',
+                    role: 'admin',
+                    status: 'active',
+                    subscriptionActive: true,
+                    subscriptionPlan: 'annual'
+                  };
+                  setCurrentUser(tempAdmin);
                   setIsLoginModalOpen(false);
                   setAuthEmail('');
                   setAuthPassword('');

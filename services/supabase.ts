@@ -1,11 +1,12 @@
 
+
 import { createClient } from '@supabase/supabase-js';
 
 // Configuration
 // Keys are checked in this order:
 // 1. Environment variables (process.env) - Secure, production way
 // 2. LocalStorage - Convenient for demos/previews without redeploying
-// 3. Hardcoded defaults - For immediate deployment/demo access
+// 3. Hardcoded defaults - Removed to force clean "Demo Mode" if not configured
 const getEnv = (key: string) => {
     // Check process.env
     if (typeof process !== 'undefined' && process.env && process.env[key]) {
@@ -19,8 +20,9 @@ const getEnv = (key: string) => {
 };
 
 // Default credentials for deployment
-const DEFAULT_URL = 'https://zppzieemfrmllslkxjrm.supabase.co';
-const DEFAULT_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwcHppZWVtZnJtbGxzbGt4anJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTI2ODMsImV4cCI6MjA4MDk2ODY4M30.NPpPQK3cuuzoSeOblIUfvtI1Z1AIumX0j_dKmCJr9W8';
+// Left empty to ensure the app starts in Mock Data mode by default
+const DEFAULT_URL = '';
+const DEFAULT_KEY = '';
 
 const supabaseUrl = getEnv('SUPABASE_URL') || DEFAULT_URL;
 const supabaseKey = getEnv('SUPABASE_KEY') || DEFAULT_KEY;

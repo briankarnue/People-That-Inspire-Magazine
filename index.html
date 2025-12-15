@@ -47,7 +47,7 @@
               sans: ['Inter', 'sans-serif'],
             },
             backgroundImage: {
-              'pattern-dots': 'radial-gradient(#2E5B4E 1px, transparent 1px)',
+              'pattern-dots': 'radial-gradient(rgba(46, 91, 78, 0.3) 1px, transparent 1px)',
             },
             animation: {
               'fade-in': 'fadeIn 0.5s ease-out forwards',
@@ -67,18 +67,20 @@
       body {
         background-color: #F5F1E8;
         color: #1B3B2F;
-        /* Subtle texture */
-        background-image: radial-gradient(#1B3B2F 0.5px, transparent 0.5px);
-        background-size: 20px 20px;
-        background-opacity: 0.05;
+        /* Subtle texture using rgba for opacity */
+        background-image: radial-gradient(rgba(27, 59, 47, 0.08) 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
       }
       /* Smooth scrolling */
       html {
         scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #2E5B4E #F5F1E8;
       }
-      /* Custom Scrollbar */
+      /* Custom Scrollbar for Webkit */
       ::-webkit-scrollbar {
         width: 8px;
+        height: 8px;
       }
       ::-webkit-scrollbar-track {
         background: #F5F1E8;

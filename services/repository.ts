@@ -1,20 +1,14 @@
 
+
 import { supabase, isSupabaseConfigured } from './supabase';
 import { Article, Issue, Video, Event, User, Ad, MediaItem, SiteConfig, HomepageConfig, StorySubmission, TeamMember } from '../types';
 import { 
   DEFAULT_SITE_CONFIG, 
-  DEFAULT_HOMEPAGE_CONFIG,
-  MOCK_ARTICLES,
-  MOCK_ISSUES,
-  MOCK_VIDEOS,
-  MOCK_EVENTS,
-  MOCK_USERS,
-  MOCK_ADS,
-  MOCK_MEDIA
+  DEFAULT_HOMEPAGE_CONFIG
 } from '../constants';
 
 // --- HELPER ---
-const handleSupabaseError = (error: any, mockData: any, context: string) => {
+const handleSupabaseError = (error: any, fallbackData: any, context: string) => {
   if (error?.code === 'PGRST205') {
     // PGRST205 = Relation (table) does not exist
     console.warn(`⚠️ Table missing in Supabase for '${context}'. Please run the provided database.sql script in your Supabase SQL Editor to create the necessary tables.`);
@@ -24,24 +18,15 @@ const handleSupabaseError = (error: any, mockData: any, context: string) => {
   } else {
     console.error(`Database error in ${context}:`, error);
   }
-  // Fallback to mock data so the app doesn't crash or show empty state during setup
-  return mockData;
-};
-
-const tryParse = (str: string) => {
-    try {
-        return JSON.parse(str);
-    } catch (e) {
-        console.warn("Failed to parse JSON field", e);
-        return null;
-    }
+  // Fallback so the app doesn't crash or show empty state during setup
+  return fallbackData;
 };
 
 // --- FETCHERS ---
 
 export const api = {
   getArticles: async (): Promise<Article[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_ARTICLES;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('articles').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -62,12 +47,12 @@ export const api = {
         tags: Array.isArray(d.tags) ? d.tags : [] 
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_ARTICLES, 'getArticles');
+      return handleSupabaseError(error, [], 'getArticles');
     }
   },
 
   getIssues: async (): Promise<Issue[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_ISSUES;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('magazine_issues').select('*').order('year', { ascending: false }).order('month', { ascending: false });
       if (error) throw error;
@@ -83,12 +68,12 @@ export const api = {
         publishedAt: d.published_at
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_ISSUES, 'getIssues');
+      return handleSupabaseError(error, [], 'getIssues');
     }
   },
 
   getVideos: async (): Promise<Video[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_VIDEOS;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('videos').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -102,12 +87,12 @@ export const api = {
         tags: Array.isArray(d.tags) ? d.tags : []
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_VIDEOS, 'getVideos');
+      return handleSupabaseError(error, [], 'getVideos');
     }
   },
 
   getEvents: async (): Promise<Event[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_EVENTS;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('events').select('*');
       if (error) throw error;
@@ -118,7 +103,7 @@ export const api = {
         rsvpLink: d.rsvp_link
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_EVENTS, 'getEvents');
+      return handleSupabaseError(error, [], 'getEvents');
     }
   },
 
@@ -177,7 +162,7 @@ export const api = {
   },
 
   getUsers: async (): Promise<User[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_USERS;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('users').select('*');
       if (error) throw error;
@@ -192,12 +177,12 @@ export const api = {
           subscriptionEndDate: d.subscription_end_date
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_USERS, 'getUsers');
+      return handleSupabaseError(error, [], 'getUsers');
     }
   },
 
   getAds: async (): Promise<Ad[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_ADS;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('ads').select('*');
       if (error) throw error;
@@ -208,12 +193,12 @@ export const api = {
           targetUrl: d.target_url
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_ADS, 'getAds');
+      return handleSupabaseError(error, [], 'getAds');
     }
   },
 
   getMedia: async (): Promise<MediaItem[]> => {
-    if (!isSupabaseConfigured() || !supabase) return MOCK_MEDIA;
+    if (!isSupabaseConfigured() || !supabase) return [];
     try {
       const { data, error } = await supabase.from('media_items').select('*').order('created_at', { ascending: false });
       if (error) throw error;
@@ -227,7 +212,7 @@ export const api = {
           uploadDate: d.upload_date || d.created_at
       }));
     } catch (error) {
-      return handleSupabaseError(error, MOCK_MEDIA, 'getMedia');
+      return handleSupabaseError(error, [], 'getMedia');
     }
   },
 

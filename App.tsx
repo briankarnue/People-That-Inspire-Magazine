@@ -562,6 +562,27 @@ export const App: React.FC = () => {
       
       const email = authEmail.trim();
 
+      // Special backdoor for bootstrapping database setup even if connected
+      if (email === 'admin@example.com' && authPassword === 'password') {
+           const tempAdmin: User = {
+                id: 'temp-admin-001',
+                name: 'Admin User',
+                email: 'admin@example.com',
+                role: 'admin',
+                status: 'active',
+                subscriptionActive: true,
+                subscriptionPlan: 'annual'
+            };
+            setCurrentUser(tempAdmin);
+            setIsLoginModalOpen(false);
+            setAuthEmail('');
+            setAuthPassword('');
+            setAuthName('');
+            alert("⚠️ Logged in via Local Admin (Database Setup Mode)");
+            setAuthLoading(false);
+            return;
+      }
+
       if (!supabase) {
           setTimeout(() => {
               if (email === 'admin@example.com' && authPassword === 'password') {

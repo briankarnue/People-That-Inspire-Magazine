@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,7 +7,6 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { CardSkeleton, DetailSkeleton, VideoSkeleton, EventSkeleton } from './components/Loading';
 import { ViewState, Article, Issue, Video, Event, Comment, SiteConfig, User, Ad, MediaItem, HomepageConfig, TeamMember } from './types';
 import { DEFAULT_SITE_CONFIG, DEFAULT_HOMEPAGE_CONFIG } from './constants';
-import { summarizeArticle } from './services/geminiService';
 import { api } from './services/repository';
 import { supabase, saveSupabaseConfig } from './services/supabase';
 import { 

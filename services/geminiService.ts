@@ -21,6 +21,7 @@ const getEnv = (key: string) => {
 };
 
 // Initialize the API client. 
+// Note: We use the GoogleGenAI class directly from @google/genai v0.2.1
 const apiKey = getEnv('API_KEY');
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 

@@ -25,42 +25,36 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   socialFacebook: "https://facebook.com",
   socialTwitter: "https://twitter.com",
   socialInstagram: "https://instagram.com",
-  socialLinkedin: "https://linkedin.com"
+  socialLinkedin: "https://linkedin.com",
+
+  // SEO Defaults
+  seoTitleSuffix: " | People That Inspire",
+  seoDefaultDescription: "Discover inspiring stories and cultural insights from Sierra Leone.",
+  seoDefaultKeywords: "Sierra Leone, Magazine, Culture, Innovation, People That Inspire",
+  seoTwitterHandle: "@ptimagazine",
+  enableJsonLd: true
 };
 
 export const MOCK_USERS: User[] = [
-  { id: 'u1', name: 'Brian Karnue', email: 'admin@pti.sl', role: 'admin', status: 'active', lastLogin: '2023-10-25' },
-  { id: 'u2', name: 'Sarah Jones', email: 'editor@pti.sl', role: 'editor_chief', status: 'active', lastLogin: '2023-10-24' },
-  { id: 'u3', name: 'David Smith', email: 'writer@pti.sl', role: 'writer', status: 'active', lastLogin: '2023-10-20' },
-  { id: 'u4', name: 'Jenny Camera', email: 'media@pti.sl', role: 'media_manager', status: 'active', lastLogin: '2023-10-22' },
+  { id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300001', name: 'Brian Karnue', email: 'admin@example.com', role: 'admin', status: 'active', lastLogin: '2023-10-25' },
+  { id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300002', name: 'Sarah Jones', email: 'editor@example.com', role: 'editor_chief', status: 'active', lastLogin: '2023-10-24' },
 ];
 
 export const MOCK_ADS: Ad[] = [
-  { id: 'ad1', name: 'Africell Banner', imageUrl: 'https://via.placeholder.com/728x90/D4AF37/FFFFFF?text=Africell+Promo', targetUrl: '#', placement: 'header_banner', impressions: 4500, clicks: 120, status: 'active' },
-  { id: 'ad2', name: 'Orange Sidebar', imageUrl: 'https://via.placeholder.com/300x250/000000/FFFFFF?text=Orange+Data', targetUrl: '#', placement: 'sidebar', impressions: 3200, clicks: 85, status: 'active' },
+  { id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300008', name: 'Africell Banner', imageUrl: 'https://via.placeholder.com/728x90/D4AF37/FFFFFF?text=Africell+Promo', targetUrl: '#', placement: 'header_banner', impressions: 4500, clicks: 120, status: 'active' },
 ];
 
 export const MOCK_MEDIA: MediaItem[] = [
   { id: 'm1', name: 'hero-banner.jpg', url: 'https://picsum.photos/1200/800', type: 'image', size: '2.4 MB', uploadDate: '2023-10-01' },
-  { id: 'm2', name: 'interview-clip.mp4', url: '#', type: 'video', size: '45 MB', uploadDate: '2023-10-05' },
-  { id: 'm3', name: 'press-kit.pdf', url: '#', type: 'pdf', size: '1.2 MB', uploadDate: '2023-10-10' },
 ];
-
-export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
-  heroArticleId: '1',
-  featuredArticleIds: ['2', '3'],
-  spotlightArticleIds: ['1', '3'],
-  showVideoSection: true,
-  showAds: true,
-  categoriesToShow: ['Culture', 'Technology']
-};
 
 export const MOCK_ARTICLES: Article[] = [
   {
-    id: '1',
+    id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300003',
     title: "The Renaissance of Freetown's Art Scene",
+    slug: 'freetown-art-renaissance',
     excerpt: "How a new generation of painters and sculptors are redefining Sierra Leonean identity through vibrant colors and bold narratives.",
-    content: "Freetown is buzzing with a new energy. From the street art of Lumley Beach to the galleries opening in the city center, a cultural renaissance is underway. This article explores the lives of three young artists who are using their work to challenge stereotypes and celebrate the resilience of their communities. We delve into their studios, smell the oil paint, and hear their stories of hope and transformation...",
+    content: "Freetown is buzzing with a new energy. From the street art of Lumley Beach to the galleries opening in the city center, a cultural renaissance is underway...",
     author: "Aminata Kamara",
     authorId: 'u3',
     status: 'published',
@@ -70,20 +64,15 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: "https://picsum.photos/800/600?random=1",
     isPremium: false,
     tags: ["Art", "Freetown", "Culture"],
-    comments: [
-      {
-        id: 'c1',
-        author: 'John Doe',
-        content: 'This is such an inspiring read! I had no idea the art scene was growing so fast.',
-        date: 'Oct 16, 2023'
-      }
-    ]
+    comments: [],
+    publishedAt: '2023-10-15T10:00:00Z'
   },
   {
-    id: '2',
+    id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300004',
     title: "Innovators of the Provinces: Tech in Bo",
+    slug: 'tech-in-bo',
     excerpt: "Beyond the capital, the city of Bo is becoming a surprising hub for technological innovation and youth entrepreneurship.",
-    content: "While Freetown often captures the headlines, Bo is quietly building a digital revolution. Solar-powered coding camps and mobile money integrations are changing how business is done. We interview the founders of 'BoTech', a startup incubator that has launched five successful apps in the last year alone. Their mission? To bridge the digital divide and bring global opportunities to local talent...",
+    content: "While Freetown often captures the headlines, Bo is quietly building a digital revolution...",
     author: "Samuel Bangura",
     authorId: 'u3',
     status: 'published',
@@ -92,13 +81,15 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: "https://picsum.photos/800/600?random=2",
     isPremium: true,
     tags: ["Technology", "Bo", "Innovation"],
-    comments: []
+    comments: [],
+    publishedAt: '2023-10-12T09:00:00Z'
   },
   {
-    id: '3',
+    id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300005',
     title: "Sustainable Cocoa: A Sweet Future",
+    slug: 'sustainable-cocoa',
     excerpt: "Farmers in Kenema are adopting organic practices that not only save the rainforest but produce some of the world's finest chocolate.",
-    content: "Deep in the rainforests of Eastern Sierra Leone, a quiet revolution is taking place. Cocoa farmers are turning away from industrial fertilizers and embracing traditional, organic farming methods. The result is a premium bean that is sought after by chocolatiers in Europe and America. But more importantly, it's preserving the biodiversity of the region...",
+    content: "Deep in the rainforests of Eastern Sierra Leone, a quiet revolution is taking place...",
     author: "Fatima Sesay",
     authorId: 'u3',
     status: 'published',
@@ -107,85 +98,37 @@ export const MOCK_ARTICLES: Article[] = [
     imageUrl: "https://picsum.photos/800/600?random=3",
     isPremium: false,
     tags: ["Agriculture", "Environment", "Kenema"],
-    comments: []
-  },
-  {
-    id: '4',
-    title: "DRAFT: The Future of Mining",
-    excerpt: "An investigation into new mining laws.",
-    content: "Draft content pending review...",
-    author: "David Smith",
-    authorId: 'u3',
-    status: 'draft',
-    category: "Business",
-    date: "Oct 26, 2023",
-    imageUrl: "https://picsum.photos/800/600?random=4",
-    isPremium: true,
-    tags: ["Mining", "Policy"],
-    comments: []
-  },
-  {
-    id: '5',
-    title: "REVIEW: Education Reform",
-    excerpt: "Changes in the 2024 syllabus.",
-    content: "Content waiting for Editor approval...",
-    author: "David Smith",
-    authorId: 'u3',
-    status: 'review',
-    category: "Education",
-    date: "Oct 27, 2023",
-    imageUrl: "https://picsum.photos/800/600?random=5",
-    isPremium: false,
-    tags: ["Education", "Reform"],
-    comments: []
+    comments: [],
+    publishedAt: '2023-10-10T08:00:00Z'
   }
 ];
 
 export const MOCK_ISSUES: Issue[] = [
   {
-    id: 'vol-24',
+    id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300006',
     title: "The Diversity Issue",
+    issueNumber: "24",
     month: "October",
     year: 2023,
     coverUrl: "https://picsum.photos/600/800?random=10",
-    description: "Celebrating the myriad cultures that make up our nation."
-  },
-  {
-    id: 'vol-23',
-    title: "Women in Leadership",
-    month: "September",
-    year: 2023,
-    coverUrl: "https://picsum.photos/600/800?random=11",
-    description: "Profiling the women steering the country's future."
-  },
-   {
-    id: 'vol-22',
-    title: "The Green Edition",
-    month: "August",
-    year: 2023,
-    coverUrl: "https://picsum.photos/600/800?random=12",
-    description: "Focusing on environmental sustainability and eco-tourism."
+    description: "Celebrating the myriad cultures that make up our nation.",
+    status: 'published',
+    publishedAt: '2023-10-01T00:00:00Z'
   }
 ];
 
 export const MOCK_VIDEOS: Video[] = [
   {
-    id: 'v1',
+    id: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300007',
     title: "A Day in the Life: Salone Market",
     description: "Experience the sights and sounds of the bustling Dove Court Market.",
     thumbnailUrl: "https://picsum.photos/600/400?random=20",
     duration: "10:24",
     category: "Documentary",
-    videoUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
-  },
-  {
-    id: 'v2',
-    title: "Cooking Cassava Leaves with Chef Binta",
-    description: "A masterclass in preparing Sierra Leone's favorite dish.",
-    thumbnailUrl: "https://picsum.photos/600/400?random=21",
-    duration: "15:30",
-    category: "Food",
-    videoUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+    videoUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    status: 'published',
+    publishedAt: '2023-10-01T00:00:00Z',
+    tags: ["Culture", "Freetown"]
   }
 ];
 
@@ -207,3 +150,13 @@ export const MOCK_EVENTS: Event[] = [
     imageUrl: "https://picsum.photos/800/400?random=31"
   }
 ];
+
+export const DEFAULT_HOMEPAGE_CONFIG: HomepageConfig = {
+  heroArticleId: 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300003',
+  featuredArticleIds: ['d0f0c6ee-d19e-4a6c-9d66-8c4c66300004', 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300005'],
+  spotlightArticleIds: ['d0f0c6ee-d19e-4a6c-9d66-8c4c66300003', 'd0f0c6ee-d19e-4a6c-9d66-8c4c66300005'],
+  showVideoSection: true,
+  showAds: true,
+  categoriesToShow: ['Culture', 'Technology']
+};
+    

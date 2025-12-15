@@ -351,6 +351,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       ['Event Name', 'Date', 'Location', '', 'Actions']
   );
 
+  const renderSubmissions = () => renderGenericList(
+      "Story Submissions", 
+      submissions,
+      (s: StorySubmission) => (
+          <div key={s.id} className="grid grid-cols-12 p-4 hover:bg-gray-50 items-center transition-colors">
+              <div className="col-span-6 md:col-span-4 pr-4">
+                  <p className="font-bold text-gray-900 truncate">{s.title}</p>
+                  <p className="text-xs text-gray-400 truncate">by {s.name}</p>
+              </div>
+              <div className="hidden md:block col-span-3 text-sm text-gray-600 truncate">{s.email}</div>
+              <div className="hidden md:block col-span-2 text-sm text-gray-600">{s.category}</div>
+              <div className="hidden md:block col-span-2">
+                   <span className={`text-xs font-bold px-2 py-1 rounded-full uppercase ${s.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>
+                      {s.status}
+                  </span>
+              </div>
+              <div className="col-span-6 md:col-span-1 flex justify-end gap-2">
+                  <button onClick={() => setEditingItem(s)} className="p-2 text-gray-400 hover:text-forest hover:bg-forest/5 rounded"><Eye size={16}/></button>
+              </div>
+          </div>
+      ),
+      () => setEditingItem({ id: crypto.randomUUID(), name: '', email: '', title: '', category: 'Culture', content: '', status: 'pending', submittedAt: new Date().toISOString() }),
+      ['Title', 'Email', 'Category', 'Status', 'View']
+  );
+
   const renderMedia = () => (
       <div className="pb-20">
           <div className="flex justify-between items-center mb-6">
@@ -513,6 +538,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
              if (editingItem.id && teamMembers.find(t => t.id === editingItem.id)) onUpdateTeamMember(editingItem);
              else onAddTeamMember({...editingItem, id: crypto.randomUUID()});
         }
+        else if (isSubmission) {
+             api.saveSubmission(editingItem).then(() => {
+                 setSubmissions(prev => prev.map(s => s.id === editingItem.id ? editingItem : s));
+             });
+        }
         else if (activeView === 'articles' && !articles.find(a => a.id === editingItem.id)) onAddArticle(editingItem); // Add new logic
         else if (activeView === 'issues' && !issues.find(i => i.id === editingItem.id)) onAddIssue(editingItem);
         else if (activeView === 'videos' && !videos.find(v => v.id === editingItem.id)) onAddVideo(editingItem);
@@ -526,7 +556,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="bg-white p-6 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
                 <div className="flex justify-between items-center mb-6 pb-4 border-b">
                      <h3 className="font-bold text-xl font-serif">
-                        {editingItem.id && (articles.find(a=>a.id===editingItem.id) || issues.find(i=>i.id===editingItem.id) || teamMembers.find(t=>t.id===editingItem.id)) ? 'Edit Item' : 'Create New Item'}
+                        {editingItem.id && (articles.find(a=>a.id===editingItem.id) || issues.find(i=>i.id===editingItem.id) || teamMembers.find(t=>t.id===editingItem.id) || submissions.find(s=>s.id===editingItem.id)) ? 'Edit Item' : 'Create New Item'}
                      </h3>
                      <button onClick={() => setEditingItem(null)} className="p-1 hover:bg-gray-100 rounded-full"><X size={24} className="text-gray-500"/></button>
                 </div>
@@ -539,6 +569,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <input className="w-full border p-3 rounded-lg bg-gray-50 focus:bg-white focus:border-forest outline-none" 
                                 value={editingItem.title || editingItem.name || ''} 
                                 onChange={e => setEditingItem({...editingItem, [isTeam || isSubmission ? 'name' : 'title']: e.target.value})}
+                                readOnly={isSubmission}
                             />
                         </div>
                     )}
@@ -604,6 +635,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <FileUpload label="Photo" value={editingItem.imageUrl} onUpload={url => setEditingItem({...editingItem, imageUrl: url})} />
                             <div><label className="block text-xs font-bold uppercase text-gray-500 mb-1">Role</label><input className="w-full border p-3 rounded-lg" value={editingItem.role} onChange={e => setEditingItem({...editingItem, role: e.target.value})}/></div>
                             <div><label className="block text-xs font-bold uppercase text-gray-500 mb-1">Bio</label><textarea className="w-full border p-3 rounded-lg h-24" value={editingItem.bio} onChange={e => setEditingItem({...editingItem, bio: e.target.value})}/></div>
+                        </>
+                    )}
+
+                    {isSubmission && (
+                        <>
+                            <div className="bg-gray-50 p-3 rounded border mb-2">
+                                <p className="text-xs font-bold uppercase text-gray-500">Contact</p>
+                                <p className="text-sm">{editingItem.email}</p>
+                            </div>
+                            <div className="bg-gray-50 p-3 rounded border mb-4 h-32 overflow-y-auto">
+                                <p className="text-xs font-bold uppercase text-gray-500">Pitch Content</p>
+                                <p className="text-sm whitespace-pre-wrap">{editingItem.content}</p>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-gray-500 mb-1">Status</label>
+                                <select className="w-full border p-3 rounded-lg" value={editingItem.status} onChange={e => setEditingItem({...editingItem, status: e.target.value})}>
+                                    <option value="pending">Pending</option>
+                                    <option value="reviewed">Reviewed</option>
+                                    <option value="accepted">Accepted</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
                         </>
                     )}
                 </div>
@@ -702,6 +755,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {activeView === 'settings' && renderSiteSettings()}
             {activeView === 'homepage' && renderHomepageConfig()}
             {activeView === 'team' && renderTeamManagement()}
+            {activeView === 'submissions' && renderSubmissions()}
             
             {activeView === 'database' && (
                 <div className="max-w-4xl pb-20">
